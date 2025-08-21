@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Home</title>
+    <link rel="stylesheet" href="/userHome.css">
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <h1>Hey, I’m <span style="color: #ff9671;">
+                <%= user %>
+            </span></h1>
+        <h2>Welcome to my colorful digital world</h2>
+        <button class="btn" onclick="alert('Let’s build something awesome!')">Explore Now</button>
+
+        <form action="/user/logout" method="POST">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>        
+    </div>
+</body>
+
+</html>

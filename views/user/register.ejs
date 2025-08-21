@@ -1,0 +1,110 @@
+<link rel="stylesheet" href="/register.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="login-page">
+    <div class="avatar">
+        <h1>SIGN IN PAGE</h1>
+    </div>
+    <div class="form">
+        <h2>Register</h2>
+        <form action="/user/register" method="POST" onsubmit="return formValidate(event)">
+            <input type="text" id="name" name="name" placeholder="Username">
+            <small id="nameError" class="error-msg"></small>
+
+            <input type="text" id="email" name="email" placeholder="Email">
+            <small id="emailError" class="error-msg"></small>
+
+            <div class="password-container">
+                <input type="password" id="password" name="password" placeholder="Password">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+            </div>
+            <small id="passwordError" class="error-msg"></small>
+
+            <div class="password-container">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('confirmPassword', this)"></i>
+            </div>
+            <small id="confirmPasswordError" class="error-msg"></small>
+
+            <button type="submit" class="primary-btn">Sign Up</button>
+        </form>
+        <div class="button-container">
+            <a href="/user/login">
+                <button class="glow-button" type="button">Back to Login</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formValidate(e) {
+        e.preventDefault();
+
+        let isValid = true;
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+        document.getElementById('nameError').textContent = "";
+        document.getElementById('emailError').textContent = "";
+        document.getElementById('passwordError').textContent = "";
+        document.getElementById('confirmPasswordError').textContent = "";
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+
+        if (name === "") {
+            document.getElementById('nameError').textContent = "Username is required.";
+            isValid = false;
+        }
+
+        if (email === "") {
+            document.getElementById('emailError').textContent = "Email is required.";
+            isValid = false;
+        } else if (!emailRegex.test(email)) {
+            document.getElementById('emailError').textContent = "Enter a valid email.";
+            isValid = false;
+        }
+
+        if (password === "") {
+            document.getElementById('passwordError').textContent = "Password is required.";
+            isValid = false;
+        } else if (!strongPasswordRegex.test(password)) {
+            document.getElementById('passwordError').textContent = "Password must be at least 8 characters with uppercase, lowercase, number & special character.";
+            isValid = false;
+        }
+
+        if (confirmPassword === "") {
+            document.getElementById('confirmPasswordError').textContent = "Please confirm your password.";
+            isValid = false;
+        } else if (password !== confirmPassword) {
+            document.getElementById('confirmPasswordError').textContent = "Passwords do not match.";
+            isValid = false;
+        }
+
+        if (isValid) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Registration Successful!',
+                text: 'Your account has been created.',
+                showConfirmButton: false,
+                timer: 2000
+            }).then(() => {
+                e.target.submit();
+            });
+        }
+
+        return false;
+    }
+
+    function togglePassword(id, icon) {
+        const input = document.getElementById(id);
+        const isPassword = input.type === "password";
+        input.type = isPassword ? "text" : "password";
+        icon.classList.toggle("fa-eye");
+        icon.classList.toggle("fa-eye-slash");
+    }
+</script>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/adminlogin.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <form class="login-form" id="loginForm" action="/admin/login" method="POST">
+            <h2>Admin Login</h2>
+
+            <div class="input-group">
+                <input type="email" id="email" name="email" placeholder="Email">
+                <small id="emailError" class="error-msg"></small>
+            </div>
+
+            <div class="password-container">
+                <input type="password" id="password" name="password" placeholder="Password">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
+            </div>
+            <small id="passwordError" class="error-msg"></small>
+
+            <button type="submit" class="primary-btn">Log In</button>
+        </form>
+    </div>
+
+  
+    <div id="serverData" style="display: none;"
+        data-message="<% if (typeof message !== 'undefined' && message) { %><%- message %><% } %>">
+    </div>
+
+    <script>
+    
+        const serverData = document.getElementById('serverData');
+        const errorMessage = serverData.getAttribute('data-message');
+
+        if (errorMessage && errorMessage.trim() !== '') {
+            Swal.fire({
+                icon: 'error',
+                title: 'Login Failed',
+                text: errorMessage,
+                confirmButtonColor: '#d33'
+            });
+        }
+
+        
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            let isValid = true;
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            document.getElementById('emailError').textContent = "";
+            document.getElementById('passwordError').textContent = "";
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                document.getElementById('emailError').textContent = "Email is required.";
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = "Enter a valid email address.";
+                isValid = false;
+            }
+
+            if (password === "") {
+                document.getElementById('passwordError').textContent = "Password is required.";
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordError').textContent = "Password must be at least 6 characters.";
+                isValid = false;
+            }
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+
+        function togglePassword(id, icon) {
+            const input = document.getElementById(id);
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            icon.classList.toggle("fa-eye");
+            icon.classList.toggle("fa-eye-slash");
+        }
+
+    </script>
+</body>
+
+</html>
